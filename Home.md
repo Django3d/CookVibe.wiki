@@ -43,42 +43,42 @@ graph LR
     D --> C;
     C --> B;
 1. Presentation Layer (Frontend - Vaadin)
-Framework: CookVibe's frontend is built using the Vaadin framework, a Java-based web framework for building modern web applications.
+Framework: CookVibe's frontend is built using the Vaadin framework, a Java-based web framework for building modern web applications. Specifically, it utilizes the vaadin-spring-boot-starter.
 Component-Based Architecture: Vaadin's component-based approach allows for the creation of reusable UI elements (e.g., buttons, forms, grids) that are assembled to build the application's views.
 UI Structure: The user interface is structured using Vaadin layout components like VerticalLayout, HorizontalLayout, FlexLayout, and Tabs to create a responsive and organized layout.
 Data Binding: Vaadin's data binding features (Binder) are used to seamlessly connect UI components to the backend data model, simplifying data handling in forms and views.
 Navigation: Vaadin's Router is used to manage application navigation between different views (e.g., recipe listing, recipe detail, recipe editor, forum).
 Theming: The visual design of CookVibe is implemented using Vaadin's theming capabilities, leveraging a custom theme that incorporates the defined color palette and typography to create the desired warm and inviting aesthetic.
 Responsiveness: Vaadin's layout components and theming features facilitate the creation of a responsive user interface that adapts to different screen sizes (desktop, tablet, and mobile).
-2. Service Layer (Backend - [Specify your Backend Technology])
-Technology: The backend of CookVibe is implemented using [Specify your backend technology, e.g., Spring Boot with Java, Jakarta EE].
+2. Service Layer (Backend - Spring Boot)
+Technology: The backend of CookVibe is built using Spring Boot with Java.
 Business Logic: This layer contains the core business logic of the application, including:
 Recipe management (creation, retrieval, updating, deletion).
-User authentication and authorization.
+User authentication and authorization (using Spring Security).
 Search and filtering algorithms.
 Handling community features (forum interactions, user-generated content).
 Integration with external services (if any).
-RESTful API (if applicable): The service layer exposes a RESTful API that the Vaadin frontend communicates with to fetch and manipulate data. Controllers handle incoming requests, delegate to service classes for business logic, and return responses.
-Dependency Injection: [Mention if you are using a dependency injection framework like Spring or CDI].
+RESTful API: The service layer exposes a RESTful API (using spring-boot-starter-web) that the Vaadin frontend communicates with to fetch and manipulate data. Controllers handle incoming requests, delegate to service classes for business logic, and return responses.
+Dependency Injection: Spring Boot's dependency injection framework is used for managing application components and their dependencies.
 Asynchronous Operations (if applicable): For long-running tasks, asynchronous processing might be implemented.
-3. Data Access Layer (Backend - [Specify your ORM/Data Access Technology])
-Technology: The Data Access Layer is responsible for interacting with the database using [Specify your ORM/Data Access Technology, e.g., JPA/Hibernate, Spring Data JPA, plain JDBC].
-Repositories/DAOs: This layer consists of repositories or Data Access Objects that provide an abstraction over the database, allowing the service layer to interact with data without needing to know the underlying database implementation details.
-Data Model Mapping: [If using an ORM like JPA/Hibernate], this layer handles the mapping between the Java/Kotlin entities in the backend and the tables in the relational database.
-Querying and Persistence: Repositories provide methods for querying, persisting, updating, and deleting data from the database.
-4. Data Storage (Database - [Specify your Database])
-Technology: CookVibe utilizes [Specify your database, e.g., PostgreSQL, MySQL, H2] to persistently store application data.
+3. Data Access Layer (Backend - Spring Data JPA)
+Technology: The Data Access Layer is responsible for interacting with the database using Spring Data JPA, which builds upon JPA (Java Persistence API) and Hibernate (as the default JPA provider in Spring Boot).
+Repositories: Spring Data JPA repositories provide an abstraction over the database, allowing the service layer to interact with data through a repository interface without needing to write boilerplate data access code.
+Data Model Mapping: JPA/Hibernate handles the mapping between the Java entities in the backend and the tables in the Oracle database.
+Querying and Persistence: Spring Data JPA automatically generates implementations for common data access operations and allows for defining custom queries using annotations or naming conventions.
+4. Data Storage (Database - Oracle)
+Technology: CookVibe utilizes an Oracle database (ojdbc11) to persistently store application data.
 Data Model: The database schema is designed based on the detailed data model we previously discussed, including tables for users, recipes, ingredients, instructions, categories, cuisines, dietary restrictions, nutritional information, forum posts, and more. Relationships between entities are defined using foreign keys.
 Security Architecture
-Authentication: User authentication will be implemented using [Specify your authentication mechanism, e.g., Spring Security with username/password, OAuth 2.0].
-Authorization: Authorization will be handled based on the permission model we defined, with roles and associated permissions determining what actions users are allowed to perform. This will be enforced in the backend service layer and reflected in the frontend UI. [Mention if you are using a security framework like Spring Security for authorization].
+Authentication: User authentication will be implemented using Spring Security (spring-boot-starter-security).
+Authorization: Authorization will be handled based on the permission model we defined, with roles and associated permissions determining what actions users are allowed to perform. This will be enforced using Spring Security's features for role-based access control.
 Getting Started (for Developers/Contributors)
 Prerequisites:
 
-Ensure you have Java Development Kit (JDK) [Specify required version] or higher installed.
-Install [Specify your build tool, e.g., Maven (version), Gradle (version)].
-Set up your preferred Integrated Development Environment (IDE) like IntelliJ IDEA, Eclipse, or Visual Studio Code.
-Install and configure [Specify your database] locally or have access to a development database instance.
+Ensure you have Java Development Kit (JDK) [Specify required version, e.g., 17] or higher installed.
+Install Apache Maven [Specify required version, e.g., 3.8.0] or higher.
+Set up your preferred Integrated Development Environment (IDE) like IntelliJ IDEA, Eclipse, or Visual Studio Code with Java and Maven support.
+Install and configure an Oracle database locally or have access to a development database instance.
 Clone the Repository:
 
 Bash
@@ -86,25 +86,19 @@ Bash
 git clone [Your Repository URL]
 Configure Database Connection:
 
-Locate the application's configuration file (e.g., application.properties or application.yml in a Spring Boot project).
-Configure the database connection details (URL, username, password) to point to your local development database.
+Locate the src/main/resources/application.properties or application.yml file.
+Configure the Oracle database connection details (URL, username, password, driver) to point to your local development database.
 Build the Application:
 
 Bash
 
-# Example for Maven
 mvn clean install
-Bash
-
-# Example for Gradle
-./gradlew build
 Run the Application:
 
 Bash
 
-# Example for Spring Boot
 mvn spring-boot:run
-Or run the main application class directly from your IDE.
+Alternatively, you can run the main application class (typically annotated with @SpringBootApplication) directly from your IDE.
 
 The application should be accessible at http://localhost:8080 (or your configured port).
 
